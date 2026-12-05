@@ -1,0 +1,293 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* Paleta neón AnatoGrok */
+  --color-neon-cyan: #00f0ff;
+  --color-neon-magenta: #ff2bd6;
+  --color-neon-green: #34e89e;
+  --color-neon-yellow: #ffd166;
+  --color-neon-red: #ff3b5c;
+  --color-neon-purple: #b26bff;
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: #05070d;
+  --foreground: #e8f0f2;
+  --card: rgba(13, 20, 33, 0.72);
+  --card-foreground: #e8f0f2;
+  --popover: #0b1220;
+  --popover-foreground: #e8f0f2;
+  --primary: #00f0ff;
+  --primary-foreground: #04121a;
+  --secondary: rgba(0, 240, 255, 0.08);
+  --secondary-foreground: #9fecff;
+  --muted: rgba(140, 160, 180, 0.12);
+  --muted-foreground: #8ba3b8;
+  --accent: rgba(255, 43, 214, 0.1);
+  --accent-foreground: #ff9de8;
+  --destructive: #ff3b5c;
+  --border: rgba(0, 240, 255, 0.16);
+  --input: rgba(0, 240, 255, 0.22);
+  --ring: rgba(0, 240, 255, 0.6);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "cv11", "ss01";
+  }
+  ::selection {
+    background: rgba(0, 240, 255, 0.28);
+    color: #ffffff;
+  }
+}
+
+/* ── Fondo con grid sutil y glows ─────────────────────────────────────── */
+.bg-grid-neon {
+  background-image:
+    linear-gradient(rgba(0, 240, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.07) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 95% 85% at 50% 35%, black 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 95% 85% at 50% 35%, black 35%, transparent 100%);
+}
+
+.glow-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  pointer-events: none;
+}
+
+/* ── Utilidades neón ──────────────────────────────────────────────────── */
+.text-glow-cyan {
+  text-shadow: 0 0 8px rgba(0, 240, 255, 0.65), 0 0 28px rgba(0, 240, 255, 0.35);
+}
+.text-glow-magenta {
+  text-shadow: 0 0 8px rgba(255, 43, 214, 0.65), 0 0 28px rgba(255, 43, 214, 0.35);
+}
+.text-glow-green {
+  text-shadow: 0 0 8px rgba(52, 232, 158, 0.6), 0 0 24px rgba(52, 232, 158, 0.3);
+}
+.box-glow-cyan {
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.35), inset 0 0 12px rgba(0, 240, 255, 0.08);
+}
+.box-glow-magenta {
+  box-shadow: 0 0 12px rgba(255, 43, 214, 0.35), inset 0 0 12px rgba(255, 43, 214, 0.08);
+}
+
+.glass-card {
+  background: linear-gradient(160deg, rgba(16, 25, 42, 0.72), rgba(8, 13, 24, 0.82));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(0, 240, 255, 0.18);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+.glass-card-hover {
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+.glass-card-hover:hover {
+  border-color: rgba(0, 240, 255, 0.55);
+  box-shadow: 0 0 24px rgba(0, 240, 255, 0.22), 0 8px 32px rgba(0, 0, 0, 0.5);
+  transform: translateY(-2px);
+}
+
+/* Botón neón primario */
+.btn-neon {
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.16), rgba(0, 240, 255, 0.05));
+  border: 1px solid rgba(0, 240, 255, 0.55);
+  color: #9fecff;
+  text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+  box-shadow: 0 0 14px rgba(0, 240, 255, 0.2), inset 0 0 10px rgba(0, 240, 255, 0.06);
+  transition: all 0.2s ease;
+}
+.btn-neon:hover {
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.3), rgba(0, 240, 255, 0.1));
+  box-shadow: 0 0 22px rgba(0, 240, 255, 0.45), inset 0 0 14px rgba(0, 240, 255, 0.12);
+  color: #d5f7ff;
+}
+.btn-neon:active {
+  transform: scale(0.98);
+}
+
+.btn-neon-magenta {
+  background: linear-gradient(135deg, rgba(255, 43, 214, 0.16), rgba(255, 43, 214, 0.05));
+  border: 1px solid rgba(255, 43, 214, 0.55);
+  color: #ff9de8;
+  text-shadow: 0 0 10px rgba(255, 43, 214, 0.5);
+  box-shadow: 0 0 14px rgba(255, 43, 214, 0.2), inset 0 0 10px rgba(255, 43, 214, 0.06);
+  transition: all 0.2s ease;
+}
+.btn-neon-magenta:hover {
+  background: linear-gradient(135deg, rgba(255, 43, 214, 0.3), rgba(255, 43, 214, 0.1));
+  box-shadow: 0 0 22px rgba(255, 43, 214, 0.45);
+  color: #ffd7f5;
+}
+.btn-neon-magenta:active {
+  transform: scale(0.98);
+}
+
+/* Chips de color de marca */
+.mark-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 9999px;
+  padding: 0.1rem 0.55rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  border: 1px solid currentColor;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+/* ── Scrollbar neón ───────────────────────────────────────────────────── */
+.neon-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 240, 255, 0.35) rgba(6, 10, 18, 0.6);
+}
+.neon-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.neon-scroll::-webkit-scrollbar-track {
+  background: rgba(6, 10, 18, 0.6);
+  border-radius: 8px;
+}
+.neon-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(0, 240, 255, 0.5), rgba(255, 43, 214, 0.4));
+  border-radius: 8px;
+}
+.neon-scroll::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(0, 240, 255, 0.8), rgba(255, 43, 214, 0.6));
+}
+
+/* ── Animaciones ──────────────────────────────────────────────────────── */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.shimmer {
+  background: linear-gradient(110deg, rgba(0, 240, 255, 0.04) 40%, rgba(0, 240, 255, 0.14) 50%, rgba(0, 240, 255, 0.04) 60%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.65; }
+  50% { opacity: 1; }
+}
+.pulse-glow {
+  animation: pulse-glow 2.2s ease-in-out infinite;
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  92% { opacity: 1; }
+  93% { opacity: 0.6; }
+  94% { opacity: 1; }
+  96% { opacity: 0.75; }
+  97% { opacity: 1; }
+}
+.flicker {
+  animation: flicker 6s linear infinite;
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.float-slow {
+  animation: float-slow 5s ease-in-out infinite;
+}
+
+/* Grid de fondo animado (sutil desplazamiento) */
+@keyframes grid-pan {
+  0% { background-position: 0 0, 0 0; }
+  100% { background-position: 44px 44px, 44px 44px; }
+}
+.grid-pan-anim {
+  animation: grid-pan 3.6s linear infinite;
+}
+
+/* ── Presentación (overlay de 72s) ─────────────────────────────────────── */
+
+/* Línea de escaneo tecnológica (escena del logo) */
+@keyframes scan-y {
+  0% { transform: translateY(-120px); }
+  100% { transform: translateY(calc(100vh + 120px)); }
+}
+.scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 90px;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(0, 240, 255, 0.1), transparent);
+  animation: scan-y 2.4s linear infinite;
+}
+
+/* Electrocardiograma animado (cierre) */
+@keyframes ecg-sweep {
+  0% { stroke-dashoffset: 640; }
+  100% { stroke-dashoffset: 0; }
+}
+.ecg-anim {
+  stroke-dasharray: 70 570;
+  animation: ecg-sweep 2.2s linear infinite;
+}
+
+/* Cursor de texto parpadeante (escena de pregunta) */
+@keyframes caret-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.caret-blink {
+  animation: caret-blink 0.9s steps(1) infinite;
+}
+
+/* Contenedor de imagen zoom/pan */
+.zoom-pan-container {
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.zoom-pan-container img {
+  -webkit-user-drag: none;
+  user-drag: none;
+}
